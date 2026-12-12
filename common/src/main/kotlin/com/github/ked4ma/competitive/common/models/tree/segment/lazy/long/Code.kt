@@ -10,10 +10,10 @@ import com.github.ked4ma.competitive.common.number.int.bit.*
 // ref2: https://atcoder.github.io/ac-library/production/document_ja/lazysegtree.html
 class LazySegmentTree(
     n: Int,
-    private val op: Op,
-    private val mapping: Mapping,
-    private val composition: Composition,
-    private val propagation: Propagation = Propagation { m, _ -> m },
+    private val op: LongOp,
+    private val mapping: LongMapping,
+    private val composition: LongComposition,
+    private val propagation: LongPropagation = LongPropagation { m, _ -> m },
     private val e: Long,
     private val id: Long,
 ) : SegmentTreeBase(n) {

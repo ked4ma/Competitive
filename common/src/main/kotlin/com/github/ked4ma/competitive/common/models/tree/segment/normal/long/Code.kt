@@ -10,8 +10,8 @@ import kotlin.math.min
 // ref: https://github.com/atcoder/ac-library/blob/master/atcoder/segtree.hpp
 class SegmentTree(
     n: Int,
-    private val op: Op,
-    private val mapping: Mapping,
+    private val op: LongOp,
+    private val mapping: LongMapping,
     private val e: Long,
 ) : SegmentTreeBase(n) {
     private val d = sizedLongArray(2 * size, e)
