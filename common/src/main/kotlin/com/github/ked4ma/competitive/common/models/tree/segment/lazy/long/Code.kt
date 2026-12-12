@@ -3,17 +3,17 @@ package com.github.ked4ma.competitive.common.models.tree.segment.lazy.long
 import com.github.ked4ma.competitive.common.array.long.d1.*
 import com.github.ked4ma.competitive.common.debug.*
 import com.github.ked4ma.competitive.common.models.tree.segment.base.*
-import com.github.ked4ma.competitive.common.models.tree.segment.type.*
+import com.github.ked4ma.competitive.common.models.tree.segment.type.long.*
 import com.github.ked4ma.competitive.common.number.int.bit.*
 
 // ref:  https://github.com/atcoder/ac-library/blob/master/atcoder/lazysegtree.hpp
 // ref2: https://atcoder.github.io/ac-library/production/document_ja/lazysegtree.html
 class LazySegmentTree(
     n: Int,
-    private val op: Op<Long>,
-    private val mapping: Mapping<Long, Long>,
-    private val composition: Composition<Long>,
-    private val propagation: Propagation<Long> = { m, _ -> m },
+    private val op: Op,
+    private val mapping: Mapping,
+    private val composition: Composition,
+    private val propagation: Propagation = Propagation { m, _ -> m },
     private val e: Long,
     private val id: Long,
 ) : SegmentTreeBase(n) {
@@ -35,7 +35,7 @@ class LazySegmentTree(
     fun set(i: Int, x: Long) {
         _debug_require(i in 0 until _n) { "i($i) must be in 0 until $_n" }
         val idx = i + size
-        for (k in log downTo 1) push(idx shr k, k)
+        for (k in log downTo 1) push(idx shr k)
         d[idx] = x
         for (k in 1..log) update(idx shr k)
     }
@@ -43,7 +43,7 @@ class LazySegmentTree(
     fun get(i: Int): Long {
         _debug_require(i in 0 until _n) { "i($i) must be in 0 until $_n" }
         val idx = i + size
-        for (k in log downTo 1) push(idx shr k, k)
+        for (k in log downTo 1) push(idx shr k)
         return d[idx]
     }
 
@@ -55,8 +55,8 @@ class LazySegmentTree(
         var r = r + size
 
         for (i in log downTo 1) {
-            if (((l shr i) shl i) != l) push(l shr i, i)
-            if (((r shr i) shl i) != r) push((r - 1) shr i, i)
+            if (((l shr i) shl i) != l) push(l shr i)
+            if (((r shr i) shl i) != r) push((r - 1) shr i)
         }
 
         var sml = e
@@ -76,7 +76,7 @@ class LazySegmentTree(
     fun apply(i: Int, f: Long) {
         _debug_require(i in 0 until _n) { "i($i) must be in 0 until $_n" }
         val idx = i + size
-        for (k in log downTo 1) push(idx shr k, k)
+        for (k in log downTo 1) push(idx shr k)
         d[idx] = mapping(d[idx], f)
         for (k in 1..log) update(idx shr k)
     }
@@ -89,8 +89,8 @@ class LazySegmentTree(
         val r = r + size
 
         for (i in log downTo 1) {
-            if (((l shr i) shl i) != l) push(l shr i, i)
-            if (((r shr i) shl i) != r) push((r - 1) shr i, i)
+            if (((l shr i) shl i) != l) push(l shr i)
+            if (((r shr i) shl i) != r) push((r - 1) shr i)
         }
 
         run {
@@ -98,8 +98,8 @@ class LazySegmentTree(
             var r2 = r
             var h = 1
             while (l2 < r2) {
-                if (l2.bit(0)) allApply(l2++, f, h)
-                if (r2.bit(0)) allApply(--r2, f, h)
+                if (l2.bit(0)) allApply(l2++, f)
+                if (r2.bit(0)) allApply(--r2, f)
                 l2 = l2 shr 1
                 r2 = r2 shr 1
                 h++
@@ -166,16 +166,20 @@ class LazySegmentTree(
         d[k] = op(d[2 * k], d[2 * k + 1])
     }
 
-    private fun allApply(k: Int, f: Long, h: Int = 1) {
-        d[k] = if (f == id) d[k] else mapping(d[k], propagation(f, 1 shl (h - 1)))
-        if (k < size) lz[k] = if (f == id) lz[k] else composition(lz[k], f)
+    private fun allApply(k: Int, f: Long) {
+        d[k] = mapping(d[k], propagation(f, lenOf(k)))
+        if (k < size) lz[k] = composition(lz[k], f)
     }
 
-    private fun push(k: Int, h: Int = 1) {
-        allApply(2 * k, lz[k], h)
-        allApply(2 * k + 1, lz[k], h)
+    private fun push(k: Int) {
+        val f = lz[k]
+        if (f == id) return
+        allApply(2 * k, lz[k])
+        allApply(2 * k + 1, lz[k])
         lz[k] = id
     }
+
+    private fun lenOf(k: Int) = size ushr (31 - k.countLeadingZeroBits())
 
     companion object
 }

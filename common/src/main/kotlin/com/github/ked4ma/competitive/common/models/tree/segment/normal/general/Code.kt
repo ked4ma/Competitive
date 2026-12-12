@@ -2,7 +2,7 @@ package com.github.ked4ma.competitive.common.models.tree.segment.normal.general
 
 import com.github.ked4ma.competitive.common.debug.*
 import com.github.ked4ma.competitive.common.models.tree.segment.base.*
-import com.github.ked4ma.competitive.common.models.tree.segment.type.*
+import com.github.ked4ma.competitive.common.models.tree.segment.type.general.*
 import com.github.ked4ma.competitive.common.number.int.bit.ceil.*
 
 class GeneralSegmentTree<S, F>(
@@ -67,8 +67,8 @@ class GeneralSegmentTree<S, F>(
     companion object {
         inline fun <reified S, reified F> getInstance(
             n: Int,
-            noinline op: Op<S>,
-            noinline mapping: Mapping<S, F>,
+            op: Op<S>,
+            mapping: Mapping<S, F>,
             e: S,
         ): GeneralSegmentTree<S, F> {
             val x = n.bitCeil()

@@ -1,6 +1,6 @@
 package com.github.ked4ma.competitive.common.models.tree.segment.lazy.legacy
 
-import com.github.ked4ma.competitive.common.models.tree.segment.type.*
+import com.github.ked4ma.competitive.common.models.tree.segment.type.legacy.*
 import kotlin.math.max
 import kotlin.math.min
 

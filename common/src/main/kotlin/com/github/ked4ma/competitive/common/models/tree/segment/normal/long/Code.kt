@@ -3,15 +3,15 @@ package com.github.ked4ma.competitive.common.models.tree.segment.normal.long
 import com.github.ked4ma.competitive.common.array.long.d1.*
 import com.github.ked4ma.competitive.common.debug.*
 import com.github.ked4ma.competitive.common.models.tree.segment.base.*
-import com.github.ked4ma.competitive.common.models.tree.segment.type.*
+import com.github.ked4ma.competitive.common.models.tree.segment.type.long.*
 import kotlin.math.max
 import kotlin.math.min
 
 // ref: https://github.com/atcoder/ac-library/blob/master/atcoder/segtree.hpp
 class SegmentTree(
     n: Int,
-    private val op: Op<Long>,
-    private val mapping: Mapping<Long, Long>,
+    private val op: Op,
+    private val mapping: Mapping,
     private val e: Long,
 ) : SegmentTreeBase(n) {
     private val d = sizedLongArray(2 * size, e)
