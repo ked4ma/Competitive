@@ -3,7 +3,7 @@ package com.github.ked4ma.competitive.common.models.tree.segment.lazy.general
 import com.github.ked4ma.competitive.common.array.any.d1.*
 import com.github.ked4ma.competitive.common.debug.*
 import com.github.ked4ma.competitive.common.models.tree.segment.base.*
-import com.github.ked4ma.competitive.common.models.tree.segment.type.*
+import com.github.ked4ma.competitive.common.models.tree.segment.type.general.*
 import com.github.ked4ma.competitive.common.number.int.bit.*
 import com.github.ked4ma.competitive.common.number.int.bit.ceil.*
 
@@ -14,7 +14,7 @@ class GeneralLazySegmentTree<S, F>(
     private val op: Op<S>,
     private val mapping: Mapping<S, F>,
     private val composition: Composition<F>,
-    private val propagation: Propagation<F> = { m, _ -> m },
+    private val propagation: Propagation<F> = Propagation { m, _ -> m },
     private val e: S,
     private val id: F,
     private val d: Array<S>,
@@ -36,7 +36,7 @@ class GeneralLazySegmentTree<S, F>(
     fun set(i: Int, x: S) {
         _debug_require(i in 0 until _n) { "i($i) must be in 0 until $_n" }
         val idx = i + size
-        for (k in log downTo 1) push(idx shr k, k)
+        for (k in log downTo 1) push(idx shr k)
         d[idx] = x
         for (k in 1..log) update(idx shr k)
     }
@@ -44,7 +44,7 @@ class GeneralLazySegmentTree<S, F>(
     fun get(i: Int): S {
         _debug_require(i in 0 until _n) { "i($i) must be in 0 until $_n" }
         val idx = i + size
-        for (k in log downTo 1) push(idx shr k, k)
+        for (k in log downTo 1) push(idx shr k)
         return d[idx]
     }
 
@@ -56,8 +56,8 @@ class GeneralLazySegmentTree<S, F>(
         var r = r + size
 
         for (i in log downTo 1) {
-            if (((l shr i) shl i) != l) push(l shr i, i)
-            if (((r shr i) shl i) != r) push((r - 1) shr i, i)
+            if (((l shr i) shl i) != l) push(l shr i)
+            if (((r shr i) shl i) != r) push((r - 1) shr i)
         }
 
         var sml = e
@@ -77,7 +77,7 @@ class GeneralLazySegmentTree<S, F>(
     fun apply(i: Int, f: F) {
         _debug_require(i in 0 until _n) { "i($i) must be in 0 until $_n" }
         val idx = i + size
-        for (k in log downTo 1) push(idx shr k, k)
+        for (k in log downTo 1) push(idx shr k)
         d[idx] = mapping(d[idx], f)
         for (k in 1..log) update(idx shr k)
     }
@@ -90,8 +90,8 @@ class GeneralLazySegmentTree<S, F>(
         val r = r + size
 
         for (i in log downTo 1) {
-            if (((l shr i) shl i) != l) push(l shr i, i)
-            if (((r shr i) shl i) != r) push((r - 1) shr i, i)
+            if (((l shr i) shl i) != l) push(l shr i)
+            if (((r shr i) shl i) != r) push((r - 1) shr i)
         }
 
         run {
@@ -99,8 +99,8 @@ class GeneralLazySegmentTree<S, F>(
             var r2 = r
             var h = 1
             while (l2 < r2) {
-                if (l2.bit(0)) allApply(l2++, f, h)
-                if (r2.bit(0)) allApply(--r2, f, h)
+                if (l2.bit(0)) allApply(l2++, f)
+                if (r2.bit(0)) allApply(--r2, f)
                 l2 = l2 shr 1
                 r2 = r2 shr 1
                 h++
@@ -167,30 +167,34 @@ class GeneralLazySegmentTree<S, F>(
         d[k] = op(d[2 * k], d[2 * k + 1])
     }
 
-    private fun allApply(k: Int, f: F, h: Int = 1) {
-        d[k] = if (f == id) d[k] else mapping(d[k], propagation(f, 1 shl (h - 1)))
-        if (k < size) lz[k] = if (f == id) lz[k] else composition(lz[k], f)
+    private fun allApply(k: Int, f: F) {
+        d[k] = mapping(d[k], propagation(f, lenOf(k)))
+        if (k < size) lz[k] = composition(lz[k], f)
     }
 
-    private fun push(k: Int, h: Int = 1) {
-        allApply(2 * k, lz[k], h)
-        allApply(2 * k + 1, lz[k], h)
+    private fun push(k: Int) {
+        val f = lz[k]
+        if (f == id) return
+        allApply(2 * k, lz[k])
+        allApply(2 * k + 1, lz[k])
         lz[k] = id
     }
+
+    private fun lenOf(k: Int) = size ushr (31 - k.countLeadingZeroBits())
 
     companion object {
         inline fun <reified T, reified F> instanceOf(
             n: Int,
-            noinline op: Op<T>,
-            noinline mapping: Mapping<T, F>,
-            noinline composition: Composition<F>,
-            noinline propagation: Propagation<F> = { m, _ -> m },
+            op: Op<T>,
+            mapping: Mapping<T, F>,
+            composition: Composition<F>,
+            propagation: Propagation<F> = Propagation { m, _ -> m },
             e: T,
             id: F,
         ): GeneralLazySegmentTree<T, F> {
             val size: Int = n.bitCeil()
             val d = sizedArray(2 * size, e)
-            val lz = sizedArray(2 * size, id)
+            val lz = sizedArray(size, id)
             return GeneralLazySegmentTree(
                 n,
                 op,

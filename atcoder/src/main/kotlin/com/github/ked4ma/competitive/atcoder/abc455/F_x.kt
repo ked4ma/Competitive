@@ -6,7 +6,7 @@ import com.github.ked4ma.competitive.common.input.default.*
 import com.github.ked4ma.competitive.common.math.mod.*
 import com.github.ked4ma.competitive.common.models.number.mod.long.*
 import com.github.ked4ma.competitive.common.models.tree.segment.lazy.general.*
-import com.github.ked4ma.competitive.common.models.tree.segment.type.*
+import com.github.ked4ma.competitive.common.models.tree.segment.type.general.*
 
 // make run <TASK: A/B/...> [BRANCH=contest/<CONTEST: abc000>]
 fun main() {
@@ -14,16 +14,16 @@ fun main() {
     MOD = MOD998244353
     data class D(val s0: ModLong, val s1: ModLong, val s2: ModLong)
 
-    val op: Op<D> = { a, b ->
+    val op: Op<D> = Op { a, b ->
         D(a.s0 + b.s0, a.s1 + b.s1, a.s2 + b.s2)
     }
-    val mapping: Mapping<D, ModLong> = { x, f ->
+    val mapping: Mapping<D, ModLong> = Mapping { x, f ->
         x.copy(
             s1 = x.s1 + x.s0 * f,
             s2 = x.s2 + x.s1 * f * 2 + x.s0 * f * f,
         )
     }
-    val composition: Composition<ModLong> = { f, g ->
+    val composition: Composition<ModLong> = Composition { f, g ->
         f + g
     }
     val e = D(0.toModLong(), 0.toModLong(), 0.toModLong())
