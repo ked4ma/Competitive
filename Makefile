@@ -85,7 +85,7 @@ training:
 
 training-format:
 	./script/format.sh training code Code
-	@echo "[INFO] Copied to Clipboard."
+	@printf "\033[32m[INFO] Copied to Clipboard.\033[0m\n"
 
 test:
 	./gradlew common:test

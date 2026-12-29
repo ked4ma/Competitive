@@ -13,12 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Technic/Binary Search (二分探索).md",
+                "file": "Technic/count tree path (木上のパスの数え上げ).md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Binary Search (二分探索)"
+              "title": "count tree path (木上のパスの数え上げ)"
             }
           }
         ]
@@ -55,7 +58,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "begin",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -186,10 +189,14 @@
       "bases:Create new base": false
     }
   },
-  "active": "d4e3e4b5be5b7840",
+  "active": "9e731876ce7eea0c",
   "lastOpenFiles": [
-    "Knowledge/Combination.md",
+    "Knowledge/Loop of Graph (グラフのループ検出).md",
+    "Technic/count tree path (木上のパスの数え上げ).md",
+    "Technic/Digit DP (桁DP).md",
+    "Technic/SegTree - トロピカル半環.md",
     "Technic/Binary Search (二分探索).md",
+    "Knowledge/Combination.md",
     "Knowledge/Doubling (ダブリング).md",
     "Knowledge/Rerooting DP (全方位木DP).md",
     "Technic/Mod.md",
@@ -200,7 +207,6 @@
     "Technic/Range (開区間・閉区間).md",
     "Knowledge/Set Comparison (集合の一致判定).md",
     "Technic/SegTree.md",
-    "Technic/Digit DP (桁DP).md",
     "Knowledge/Divider(約数の列挙).md",
     "Knowledge/Cartesian Tree.md",
     "Extra/Resources/Pasted image 20260621194200.png",
@@ -220,11 +226,8 @@
     "2026-04-12.md",
     "Untitled.canvas",
     "Technic",
-    "Knowledge/Prim's theory (プリム法).md",
-    "Knowledge/Kruskal's algorithm (クラスカル法).md",
     "Extra/Resources/Screenshot from 2026-03-29 19-28-41.png",
     "Extra/Resources/Screenshot from 2026-03-29 19-28-54.png",
-    "Knowledge/Loop of Graph (グラフのループ検出).md",
     "Extra/Resources/Screenshot from 2026-02-15 17-14-11.png",
     "Untitled 1.canvas",
     "Extra/Resources",

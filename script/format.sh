@@ -61,6 +61,11 @@ while true; do
   TARGETS=($(printf "%s\n" "${TARGETS[@]}" | sort -u))
 done
 for P in ${PACKAGES[@]}; do
+  if [ ! -f $P ]; then
+    printf "\033[31m[ERROR] package file not found: $P\033[0m\n" >&2
+    printf "\033[31m[ERROR] you may need to format code.\033[0m\n" >&2
+    exit 1
+  fi
   echo "package: $P"
 done
 declare -a KOTLIN_PACKAGES=()
